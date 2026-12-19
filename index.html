@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games - yuukiar.co</title>
+<link rel="canonical" href="https://yuukiar.co/games/">
+<meta name="description" content="yuuki-arc が作ったブラウザで遊べるゲームの一覧です。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@yuuki_chihuahua">
+<meta name="twitter:title" content="Games - yuukiar.co">
+<meta name="twitter:description" content="yuuki-arc が作ったブラウザで遊べるゲームの一覧です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuukiar.co/games/">
+<meta property="og:title" content="Games - yuukiar.co">
+<meta property="og:description" content="yuuki-arc が作ったブラウザで遊べるゲームの一覧です。">
+<meta property="og:site_name" content="yuukiar.co">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="196x196" href="/img/favicon/favicon-196x196.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-touch-icon-152x152.png">
+<meta name="theme-color" content="#1abc9c">
+<link rel="preload" href="/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/ga.js" data-id="G-QYF9RJPQ0L" async></script>
+<!--
+  yuukiar.co/games/ の一覧ページ。
+  見た目はブログ（yuuki-arc.github.io リポジトリの assets/css/main.css）のヘッダー、配色、フッターに合わせて、ここに書き写している。
+  書体、ファビコン、画像、GA4 の初期化（/js/ga.js）はブログ側が同じドメインで公開しているものを使う。
+  ゲームを追加するときは、下の <ul class="games"> に <li class="game">…</li> を1つ足す。
+-->
+<style>
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/open-sans-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/open-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/open-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --green: #1abc9c; --green-dark: #16a085; --text: #333; --muted: #7f8c8d;
+  --band: #ecf0f1; --line: #e3e8ea; --footer: #2c3e50;
+  --font: "Open Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-brand: "Nunito", "Open Sans", sans-serif;
+  --navbar-height: 58px; --radius: 6px; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding-top: var(--navbar-height); font-family: var(--font); font-size: 16px; line-height: 1.75; color: var(--text); background: #fff; overflow-wrap: break-word; }
+a { color: var(--green-dark); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; fill: currentColor; flex: none; }
+.container { width: 100%; max-width: 1186px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+/* 上部に固定されるナビ（ブログと同じ） */
+.navbar { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--navbar-height); background: var(--green); border-bottom: 2px solid var(--green-dark); box-shadow: 0 2px 12px rgba(0, 0, 0, .08); }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.navbar-brand { font-family: var(--font-brand); font-size: 30px; line-height: 1; color: #fff; letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+.navbar-brand:hover { color: #fff; text-decoration: none; opacity: .85; }
+.navbar-nav { display: flex; gap: 4px; }
+.navbar-nav a { position: relative; padding: 8px 14px; color: #fff; border-radius: 999px; transition: background-color .25s var(--ease); }
+.navbar-nav a:hover { color: #fff; text-decoration: none; background: rgba(255, 255, 255, .16); }
+.navbar-nav a[aria-current] { background: rgba(0, 0, 0, .1); }
+.nav-toggle, .nav-toggle-button { display: none; }
+@media (max-width: 767px) {
+  .container { padding: 0 16px; }
+  .navbar-brand { font-size: 26px; }
+  .nav-toggle-button { display: grid; place-items: center; width: 44px; height: 40px; margin-right: -8px; color: #fff; font-size: 22px; border-radius: 6px; cursor: pointer; }
+  .nav-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nav-toggle:focus-visible + .nav-toggle-button { outline: 3px solid #fff; }
+  .navbar-nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--green); border-bottom: 2px solid var(--green-dark); padding: 4px 16px 12px; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+  .navbar-nav a { border-radius: 6px; padding: 10px 12px; }
+  .nav-toggle:checked ~ .navbar-nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+}
+
+/* 見出しの帯とパンくず（ブログと同じ） */
+.section-header { background: var(--band); }
+.section-title { margin: 0; padding: 22px 0 20px; font-weight: 300; font-size: 28px; line-height: 1.3; letter-spacing: .02em; color: #2c3e50; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 20px 0 28px; padding: 0; font-size: 15px; color: var(--muted); }
+.breadcrumb li + li::before { content: "›"; margin-right: 6px; color: #b5bfc2; }
+@media (max-width: 767px) { .section-title { font-size: 24px; padding: 16px 0 14px; } }
+
+/* ゲームのカード */
+main { padding-bottom: 64px; }
+.lead { margin: 0 0 28px; color: var(--muted); }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 0; }
+.game { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.game:hover, .game:focus-within { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .1); }
+.game-image { display: block; aspect-ratio: 16 / 5; background: var(--band); overflow: hidden; }
+.game-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.game:hover .game-image img { transform: scale(1.04); }
+.game-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.game-title { position: relative; margin: 0 0 10px; padding: 0 0 10px; font-size: 20px; line-height: 1.45; }
+.game-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; border-radius: 3px; background: var(--green); transition: width .6s var(--ease); }
+.game:hover .game-title::after, .game:focus-within .game-title::after { width: 100%; }
+.game-title a { color: var(--green-dark); }
+.game-title a:hover { color: var(--green); text-decoration: none; }
+.game-text { margin: 0 0 16px; font-size: 15px; }
+.game-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: auto 0 0; }
+.button { display: inline-block; padding: 6px 22px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; transition: background-color .2s, transform .2s var(--ease); }
+.button:hover { color: #fff; text-decoration: none; background: var(--green-dark); transform: translateY(-2px); }
+.game-links .sub { font-size: 14px; }
+.game-links .sub .icon { margin-right: 4px; }
+@media (prefers-reduced-motion: reduce) { .game, .game-image img, .game-title::after, .button { transition: none; } .game:hover, .game:focus-within, .game:hover .game-image img, .button:hover { transform: none; } }
+
+/* フッター（ブログと同じ） */
+.footer { position: sticky; top: 100vh; padding: 20px 0; background: var(--footer); color: #fff; font-size: 12px; }
+.footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer a:hover { color: #fff; }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="navbar-brand" href="/">yuukiar.co</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="メニューを開く">
+      <label for="nav-toggle" class="nav-toggle-button" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></label>
+      <nav class="navbar-nav" aria-label="メインメニュー">
+        <a href="/">Home</a>
+        <a href="/apps/mikumo-burst/">Apps</a>
+        <a href="/games/" aria-current="page">Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="section-header">
+    <div class="container">
+      <h1 class="section-title">Games</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Games</li>
+    </ol>
+    <main>
+      <p class="lead">ブラウザで遊べるゲームを置いています。</p>
+      <ul class="games">
+        <!--
+          ゲーム1つにつき <li class="game"> を1つ。画像は横長 16:5（640×200 など）。比率が違う画像は中央で切り取って表示する。
+          別サイトのゲームは href をそのサイトの URL にする。ソースがなければ class="sub" のリンクは消す。
+        -->
+        <li class="game">
+          <a class="game-image" href="/games/mikumo-burst/" tabindex="-1" aria-hidden="true"><img src="/img/mikumo-burst/header.png" alt="" width="640" height="200"></a>
+          <div class="game-body">
+            <h2 class="game-title"><a href="/games/mikumo-burst/">みくもバースト！</a></h2>
+            <p class="game-text">タップ連打で敵を倒すバトルゲーム。2014 年に出したスマホアプリを、ブラウザで遊べるように作り直しています。</p>
+            <p class="game-links">
+              <a class="button" href="/games/mikumo-burst/">遊ぶ</a>
+              <a class="sub" href="/apps/mikumo-burst/">紹介ページ</a>
+              <a class="sub" href="https://github.com/yuuki-arc/mikumo-burst"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>ソース</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><span>© 2012–2026 yuuki-arc ・ <a href="/privacy/">About this site</a></span></div>
+  </footer>
+</body>
+</html>
